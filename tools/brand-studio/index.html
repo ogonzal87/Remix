@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Remix Brand Studio · Postpetal</title>
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="identity">
+        <svg viewBox="0 0 32 32" width="29" height="29" id="symbol" aria-hidden="true"></svg>Remix
+        Brand Studio
+      </div>
+      <span class="slash">/</span><span class="brandname" title="Fictional brand for this demo">Postpetal</span>
+      <div class="header-tools">
+        <button id="undo" class="icon" aria-label="Undo" title="Undo (⌘ Z)" data-icon="undo"></button>
+        <button id="redo" class="icon" aria-label="Redo" title="Redo (⇧ ⌘ Z)" data-icon="redo"></button>
+        <span class="line"></span>
+        <button
+          id="compare"
+          title="Compare directions"
+          aria-label="Compare directions"
+          data-icon="split"
+        >
+          <span>Compare</span>
+        </button>
+        <button
+          id="save"
+          class="outlined"
+          data-icon="bookmark"
+          aria-label="Save direction"
+          title="Save direction"
+        >
+          <span>Save direction</span>
+        </button>
+        <button id="export" class="primary" data-icon="export" title="Export" aria-label="Export">
+          <span>Export</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="work" aria-label="Brand canvas">
+        <div id="viewport"><div id="board"></div></div>
+        <nav aria-label="Canvas tools" id="toolbar">
+          <button
+            id="less"
+            class="icon"
+            data-icon="minus"
+            aria-label="Zoom out"
+            title="Zoom out"
+          ></button>
+          <button id="magnification" title="Fit canvas"></button>
+          <button id="more" class="icon" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
+          <button
+            id="fit"
+            class="icon"
+            data-icon="fit"
+            aria-label="Fit all assets"
+            title="Fit all assets"
+          ></button>
+          <span class="line"></span>
+          <button id="seventh" data-icon="wand" title="Try this direction on a new asset">
+            Try on new asset
+          </button>
+        </nav>
+      </section>
+      <aside>
+        <section class="directions">
+          <div class="row">
+            <h1>Direction</h1>
+            <button id="saved" class="small" data-icon="stack">Saved <span id="count"></span></button>
+          </div>
+          <div id="presets"></div>
+        </section>
+        <section class="tuning">
+          <div class="row">
+            <h2>Fine-tune</h2>
+            <button class="small" id="reset" data-icon="reset" title="Restore the starting direction">
+              Reset
+            </button>
+          </div>
+          <div id="controls"></div>
+          <div class="instruction">Drag up or down to adjust</div>
+        </section>
+        <section class="palette">
+          <div class="row">
+            <h2>Palette</h2>
+            <button id="cycle" class="small" data-icon="shuffle">Shuffle</button>
+          </div>
+          <div id="colors"></div>
+        </section>
+        <section class="photos">
+          <div class="row">
+            <h2>Photography</h2>
+            <button id="restore" class="small">Restore</button>
+          </div>
+          <div id="photos"></div>
+        </section>
+      </aside>
+    </main>
+    <dialog id="sheet"><div id="inside"></div></dialog>
+    <output id="toast" aria-live="polite"></output>
+    <input type="file" id="photoFile" accept="image/png,image/jpeg,image/webp" hidden />
+    <input type="file" id="dataFile" accept=".json" hidden />
+    <script src="./brand.js"></script>
+    <script src="./art.js"></script>
+    <script src="./studio.js"></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+# Remix
+
+**Remix is an experiment in augmenting human creativity and design judgment with AI.**
+
+> My Second Brain is getting smarter. Am I?
+
+I kept saving interviews, articles and examples from designers I admired. I rarely went back to them when I had a design decision to make. The AI agents I worked with had no way to use them either.
+
+I built [Remix Product Design](skills/remix-product/SKILL.md) to bring those ideas into the conversation while I work. Give `$remix-product` a problem. It looks for people who faced a similar constraint, sometimes in a completely different field. You can compare ideas before spending time on a prototype. When you’re curious, ask what inspired a proposal, why it might work here and where the analogy breaks.
+
+**What would count as progress?** Given the same brief and the same AI agent, do designers reach stronger ideas faster with Remix? Can they apply what they learned to a different problem without help? Both questions are still open.
+
+## Try Remix before installing
+
+Open any of these HTML files in your browser from a local copy of the repository. **Postpetal** is a fictional campaign planner. Its assistant, Rue, helps **Odd Cup Studio** fill pottery classes. These are interactive simulations with prepared content. They work offline and never publish a campaign.
+
+| Demo | What to try |
+| --- | --- |
+| [Pottery studio](experiments/pottery-studio/index.html) | Open **Mixing Desk**, pin the photo and move the slider. See what carries into a second campaign. |
+| [Brand Studio](tools/brand-studio/index.html) | Adjust a dial and see the same direction across six formats. Try it on a seventh. |
+| [Rule Lab](tools/rule-lab/index.html) | Choose **Button**, then **Review queue**. Compare the number of highlighted actions on screen with the file check. |
+
+For a private project, work in a separate folder. Keep client examples and exports out of the Remix checkout. The [design notes](experiments/README.md) explain which decisions inspired these examples and what remains untested.
+
+## Install in Codex
+
+Start with the complete Remix folder. Keep it where you want the installation to live. The installer links all four skills to this copy so you can update them together. Installing individual skill folders would leave out the shared lookup. Use Python 3.9 or newer on a system that supports directory symlinks. The installation has been tested on macOS. No package download, private vault, dedicated API key or server is required by the toolkit. You still need an AI agent to use the skills in conversation.
+
+From the folder containing `install.py`, run these commands.
+
+```sh
+python3 -B install.py
+python3 -B core/library.py status
+```
+
+On a new installation expect `standard | 57 shared | 0 private | 57 total`. Open a fresh Codex conversation with the installed skills. If your current session still shows the old list, restart the client.
+
+> $remix-product The owner of a pottery studio likes the picture in an ad but something feels off. They hired us to handle marketing. How could we fix it without making them write a prompt? Show three different experiences before building anything.
+
+Try asking “Where did the second idea come from?” or “What changes if the owner has thirty seconds on a phone?”
+
+## Which skill should I use?
+
+| Skill | When to use it | A question you can ask |
+| --- | --- | --- |
+| [Product Design](skills/remix-product/SKILL.md) · `$remix-product` | Explore a user problem, compare workflows and choose what to prototype. | How could a founder ask for a revision without writing a design brief? |
+| [Brand](skills/remix-brand/SKILL.md) · `$remix-brand` | Turn a message into distinct visual ideas and test whether the direction holds across formats. | How could the offer stand out on a poster and still feel like us in a newsletter? |
+| [Design Systems](skills/remix-ds/SKILL.md) · `$remix-ds` | Inspect a component in use and test where its rule holds or needs an exception. | Should every draft in the queue have a prominent Approve button? |
+| [Distill](skills/remix-distill/SKILL.md) · `$remix-distill` | Add transferable decisions from a source you select to the [knowledge library](library/README.md). | What did this designer try, why did they change it and where would it fail? |
+
+The [optional tools](tools/README.md) let you try a visual direction or a component rule. The skills work without them. [Design experiments](experiments/README.md) explain how an interview influenced a decision and what remains unproven.
+
+## Make it yours
+
+Ask “Use only the public Remix library for this brief” whenever you want a Standard run.
+
+**Standard** uses the [shared library](library/README.md) alone. **Personal** adds your digests, optional design principles and connected tools. To compare ideas independently, start a fresh conversation for each run.
+
+To build your own collection, run this once from the Remix folder.
+
+```sh
+python3 -B install.py --personal
+```
+
+> $remix-distill Read the attached interview. Save useful decisions in my private library. Tell me which ones could change my next design and where they might fail.
+
+Provide a source file with its original URL and labeled timestamps or Markdown headings. Distill checks the [digest](library/schema/decision.md) against that file before saving. A new decision appears on the next Personal lookup. If you supply only an image or a link without verifiable passages, you can still discuss it. Saving a clip never means you endorse it.
+
+### Connect existing notes
+
+This step is optional. Give the installer the paths you want to use. Supply either option or both. Your files stay where they are.
+
+```sh
+python3 -B install.py --personal --inbox "/path/to/clips" --judgment "/path/to/principles.md"
+```
+
+The note and inbox must live outside the Remix checkout. The reader uses the text below a heading called **Working principles** until the next heading. Start each principle with a bold phrase, followed by its reasoning or an exception.
+
+```md
+## Working principles
+
+**Let people protect a detail while exploring.** Test whether the detail still works in a new format.
+```
+
+All three design skills can consult these principles. Ask “What did you borrow from me?” to distinguish your preferences from other people’s decisions and the agent’s interpretation. Distill keeps personal judgment separate from evidence.
+
+To see the headings Remix can use, run `python3 -B core/library.py principles`. Use `python3 -B core/library.py principles 1` to read the first passage. These commands print personal guidance only in Personal mode.
+
+### Verify the scope
+
+```sh
+python3 -B core/library.py status
+python3 -B core/library.py index --standard
+python3 -B core/library.py show revision/give-people-something-back-after-a-failure --standard
+python3 -B core/library.py find "approval" --standard
+```
+
+Pass `--standard` or `--personal` after a command for one lookup. Run `python3 -B install.py --standard` to change the default without deleting your library. Run `python3 -B install.py --personal` to switch back. Standard skips personal notes, inboxes and tool settings. It cannot erase information already shared with an agent.
+
+## Where things live
+
+| Location | What belongs there |
+| --- | --- |
+| [library/](library/README.md) | Shared decisions, source links, disciplines and the digest format. |
+| [core/](core/guide.md) | One lookup and one set of rules for applying evidence across skills. |
+| [skills/](skills/) | Product Design, Brand, Design Systems and Distill. |
+| [tools/](tools/README.md) | Brand Studio and Rule Lab, plus instructions for connecting your own copies. |
+| [experiments/](experiments/README.md) | Examples of how we test the idea. |
+| `~/.remix/` | Your own `library/` and `settings.json`. This workspace lives outside the checkout. |
+
+The default skill destination is `~/.codex/skills/`. You can set `CODEX_HOME` and `REMIX_HOME` to absolute paths before installing. Keep those environment variables consistent when you run Remix. A different person can use the same checkout with their own home directory.
+
+Lookup runs locally. In Personal mode the agent can see private summaries and the passages it requests. Use Standard for public demos. Keep private drafts, source files and personal settings outside the checkout. Back up your private workspace and original notes separately.
+
+## Update and verify
+
+If you used a previous development version, keep the original digests until you have verified the new library. The installer never imports a previous collection automatically. For an existing collection of Remix digests, copy the Markdown files and any `disciplines.json` into an empty private `library/` with a backup first. Then check `status` and compare IDs.
+
+Update the complete checkout in place and rerun `python3 -B install.py`. Existing links and personal settings are preserved. If a different skill already occupies a destination, the installer stops before creating any links. Inspect the conflict and move only the old link aside if switching checkouts. Use `--disconnect judgment` or `--disconnect inbox` to forget a path without changing the original.
+
+Run `python3 -B -m unittest discover -s tests -v` from this folder to exercise a fresh installation, isolated libraries and updates using fictional data.
+
+## What earns the Remix name?
+
+**Remix turns existing knowledge into new possibilities and helps people develop the judgment to choose between them.** A person can question a decision, try a meaningful alternative and carry a better choice into the next project.
+
+[Explore six fields](library/README.md#ideas-from-six-fields) · [Who decides what’s good?](experiments/README.md#who-decides-whats-good) · [Design systems example](experiments/README.md#remix-design-systems)
+
+## Reuse
+
+The original software, skills and demo code use the [MIT license](LICENSE). The shared decision notes, their index metadata and the four READMEs use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [credits and scope](NOTICE.md) for attribution, font and photograph licenses, and third-party exclusions.

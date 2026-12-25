@@ -1,0 +1,4 @@
+interface:
+  display_name: "Remix Design Systems"
+  short_description: "Challenge component rules with interactive scenarios"
+  default_prompt: "Use $remix-ds to find a design system assumption worth challenging and show me how I could test it."

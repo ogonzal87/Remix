@@ -1,0 +1,6 @@
+interface:
+  display_name: "Remix Brand"
+  short_description: "Explore art directions and test them across formats"
+  default_prompt: "Use $remix-brand to explore different visual ideas for my brief. Show how the strongest one could work across formats and where it might break."
+policy:
+  allow_implicit_invocation: false

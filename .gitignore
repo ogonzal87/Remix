@@ -1,0 +1,21 @@
+# Keep personal materials outside the shareable skill.
+.local/
+.DS_Store
+**/clips/
+**/corpus/
+**/raw/
+**/transcripts/
+*.docx
+*.vtt
+*.srt
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.remix/
+
+# Personal settings and local draft inputs
+settings.json
+*.local.json
+*.private.md
+node_modules/
