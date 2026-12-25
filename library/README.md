@@ -2,7 +2,15 @@
 
 All three design skills read the same index. The shared lookup builds it on demand from the **57 shared notes** in [decisions](decisions/). Personal mode adds private digests from a separate workspace. The index is built in memory for each lookup. A row ends in `shared` or `private`.
 
-Each decision can carry one or two discipline tags such as `brand`, `interaction` or `motion`. Start with the problem. Then use the tags to look beyond your own field. A hospitality team’s approach to [repairing a mistake](decisions/revision.md#give-people-something-back-after-a-failure) might change how you handle a failed upload. Keep a connection only if it changes what you would try.
+## Whose idea is it?
+
+Each heading names a lesson Remix draws from the material. **Source summary** paraphrases the linked account. **Remix’s take** explains how we think the decision might apply elsewhere. **Try** describes an experiment we propose. Its outcome is still an open question.
+
+For example, [Danny Meyer describes how restaurant staff make amends](decisions/revision.md#give-people-something-back-after-a-failure). Applying that idea to a failed image upload is our suggestion. If you share the example, credit Meyer for the hospitality practice and Remix for the upload experiment.
+
+## Find a decision
+
+Each decision can carry one or two discipline tags such as `brand`, `interaction` or `motion`. Start with the problem. Then use the tags to look beyond your own field. Keep a connection only if it changes what you would try.
 
 Distill records disciplines alongside each new decision. Older entries can use a `disciplines.json` file in their own folder, keyed by decision ID. Untagged entries remain searchable. Repeated accounts of one event count as one source.
 
@@ -31,7 +39,7 @@ The [digest format](schema/decision.md) describes how to add personal notes. The
 
 ## Ideas from six fields
 
-Find an example by the decision you face. Follow a name to see what happened, how to try the idea and where it could break.
+The suggestions in this table are Remix’s interpretations. Follow a name to read the source summary and see how to test the idea.
 
 | Field | First example | Second example |
 | --- | --- | --- |

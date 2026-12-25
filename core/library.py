@@ -92,6 +92,8 @@ class Note:
             detail = self.data["Evidence"]
         else:
             detail, _, focus = self.body.partition("**Try**")
+            # Repeated labels should never make every note match a search.
+            detail = re.sub(r"^\*\*[^*\n]+\*\* ", "", detail, flags=re.M)
         counts = Counter(terms(detail))
         counts.update({w: 2 for w in terms(focus)})
         counts.update({w: 3 for w in terms(self.title)})

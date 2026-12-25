@@ -36,9 +36,12 @@ class Release(unittest.TestCase):
             self.assertTrue(sections, path.name)
             for section in sections:
                 with self.subTest(section=section.splitlines()[0]):
-                    source, marker, idea = section.partition("**Try**")
-                    self.assertRegex(source, r"\]\(https://[^)\s]+\)")
-                    self.assertTrue(marker and idea.strip())
+                    labels = re.findall(r"^\*\*([^*\n]+)\*\* ", section, re.M)
+                    self.assertEqual(labels, ["Source summary", "Remix’s take", "Try"])
+                    account, rest = section.split("**Remix’s take** ")
+                    interpretation, experiment = rest.split("**Try** ")
+                    self.assertRegex(account, r"\]\(https://[^)\s]+\)")
+                    self.assertTrue(interpretation.strip() and experiment.strip())
 
     def test_demo_assets_are_local(self):
         for path in (STUDIO/"index.html", LAB, POTTERY):
