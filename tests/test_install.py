@@ -60,9 +60,11 @@ class Install(unittest.TestCase):
         self.user = self.work / "new user"
         self.user.mkdir()
         self.private = self.user / ".remix"
-        self.links = self.user / ".codex/skills"
+        self.links = self.user / ".agents/skills"
+        self.claude = self.user / ".claude/skills"
+        self.old = self.user / ".codex/skills"
         self.env = {**os.environ, "HOME": str(self.user)}
-        for key in ("CODEX_HOME", "REMIX_HOME", "PYTHONPATH"):
+        for key in ("CODEX_HOME", "CLAUDE_CONFIG_DIR", "REMIX_HOME", "PYTHONPATH"):
             self.env.pop(key, None)
         self.clip = self.user / "test clip.md"
         self.clip.write_text(CLIP, encoding="utf-8")
@@ -87,7 +89,10 @@ class Install(unittest.TestCase):
 
     def test_clean_install_and_shared_library(self):
         self.install()
-        self.assertEqual(set(p.name for p in self.links.iterdir()), set(SKILLS))
+        for folder in (self.links, self.claude):
+            self.assertEqual({p.name: p.resolve() for p in folder.iterdir()},
+                             {name: self.root/"skills"/name for name in SKILLS})
+        self.assertFalse(self.old.exists())
         for name in SKILLS:
             skill = self.links/name/"SKILL.md"
             self.assertEqual(skill.resolve(), self.root/"skills"/name/"SKILL.md")
@@ -150,7 +155,7 @@ class Install(unittest.TestCase):
         self.assertEqual(snapshot(self.private), before)
 
     def test_isolated_settings_and_principles(self):
-        self.env.update(REMIX_HOME=str(self.work/"private data"), CODEX_HOME=str(self.work/"codex"))
+        self.env.update(REMIX_HOME=str(self.work/"private data"), CLAUDE_CONFIG_DIR=str(self.work/"claude"))
         note = self.user/"principles.md"
         note.write_text("## Ignore\nSecret preface\n## Working principles\n\n"
                         "**First** One example.\n\n**Second** Another example.\n"
@@ -159,7 +164,8 @@ class Install(unittest.TestCase):
         tool.write_text("<title>Local example</title>")
         self.install("--personal", "--judgment", note, "--inbox", self.user,
                      "--rule-lab", tool, "--brand-studio", tool)
-        self.assertTrue((self.work/"codex/skills/remix-brand").is_symlink())
+        self.assertTrue((self.work/"claude/skills/remix-brand").is_symlink())
+        self.assertFalse(self.claude.exists())
         self.assertIn("First", self.lookup("principles"))
         self.assertNotIn("Another", self.lookup("principles"))
         self.assertEqual(self.lookup("principles", "2").strip(), "2 **Second** Another example.")
@@ -190,9 +196,27 @@ class Install(unittest.TestCase):
         self.install(ok=False)
         self.assertEqual(list(self.links.iterdir()), [conflict])
         self.assertEqual((conflict/"custom").read_text(), "untouched")
+        self.assertFalse(self.claude.exists())
         self.install("--personal", env={**self.env, "REMIX_HOME": str(self.root/"unsafe")},
                      ok=False)
         self.assertFalse((self.root/"unsafe").exists())
+
+    def test_old_codex_links_move_and_other_skills_stay(self):
+        self.old.mkdir(parents=True)
+        for name in SKILLS[:3]:
+            (self.old/name).symlink_to(self.root/"skills"/name, target_is_directory=True)
+        other = self.old/"remix-distill"
+        other.mkdir()
+        self.install()
+        self.assertEqual(list(self.old.iterdir()), [other])
+        self.assertEqual({p.name for p in self.links.iterdir()}, set(SKILLS))
+
+    def test_another_agent_folder(self):
+        extra = self.work/"other agent/skills"
+        self.install("--skills-dir", extra)
+        self.install("--skills-dir", extra)
+        self.assertEqual({p.name for p in extra.iterdir()}, set(SKILLS))
+        self.assertTrue((self.claude/"remix-ds").is_symlink())
 
     def test_incomplete_checkout_rejected_before_linking(self):
         (self.root/"core/library.py").unlink()
@@ -226,6 +250,19 @@ class Install(unittest.TestCase):
 
 
 class Documentation(unittest.TestCase):
+    def test_chat_file_is_current_and_self_contained(self):
+        built = subprocess.run([sys.executable, "-B", "-c", "import chat; print(chat.build(), end='')"],
+                               cwd=ROOT/"core", text=True, capture_output=True, check=True,
+                               env={**os.environ, "PYTHONIOENCODING": "utf-8"}).stdout
+        text = (ROOT/"chat/remix.md").read_text(encoding="utf-8")
+        self.assertEqual(text, built, "Run python3 -B core/chat.py")
+        self.assertEqual(re.findall(r"\]\((?![a-z]+:)[^)]+\)", text), [])
+        for name in SKILLS:
+            self.assertIn("## Skill: " + name, text)
+        for path in (ROOT/"library/decisions").glob("*.md"):
+            for title in re.findall(r"^## (.+)", path.read_text(encoding="utf-8"), re.M):
+                self.assertIn("### " + title, text)
+
     def test_relative_links_and_anchors(self):
         documents = [ROOT/"README.md", ROOT/"NOTICE.md", ROOT/"experiments/README.md"]
         for folder in ("core", "library", "skills", "tools"):

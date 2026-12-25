@@ -11,7 +11,7 @@ Describe the simplest credible execution before looking up examples. If there is
 
 ## Find a useful connection
 
-Follow the [shared evidence guide](../../core/guide.md) for each brief. Establish the product-only idea first. Use [the lookup](../../core/library.py) in the same mode throughout. For public or shared-only work pass `--standard` on every command. In Personal mode consider connected working principles. Flag transferable lessons only at a natural pause.
+Follow the [shared evidence guide](../../core/guide.md) for each brief. Establish the product-only idea first. Use [the lookup](../../core/library.py) in the same mode throughout. If this skill folder is a symlink, find its real path first and resolve the relative links from there. For public or shared-only work pass `--standard` on every command. In Personal mode consider connected working principles. Flag transferable lessons only at a natural pause.
 
 ## Explore the visual idea
 

@@ -7,6 +7,8 @@ Copyright © 2026 Remix contributors. Each license covers the material listed be
 | Original software, including the installer, tests, core lookup, [operating guide](core/guide.md), [skills](skills/), [digest schema](library/schema/decision.md), and the three demos’ code, interface text and original Postpetal artwork | [MIT](LICENSE) |
 | Original summaries, suggested experiments and classification metadata in [library/decisions](library/decisions/), plus the [main](README.md), [library](library/README.md), [tools](tools/README.md) and [experiments](experiments/README.md) READMEs | [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt) |
 
+The generated [chat file](chat/remix.md) combines both. Its skills and guide are MIT and its library sections are CC BY 4.0.
+
 ## Credit the work
 
 Keep the MIT copyright and permission notice with copies or substantial portions of the software.

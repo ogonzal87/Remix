@@ -18,8 +18,8 @@ python3 -B core/library.py status
 
 | Tool | What it does | How the skill uses it |
 | --- | --- | --- |
-| Brand Studio | Compare visual directions, pin assets and try a new format. | `$remix-brand` can inspect the controls with `path brand-studio` when asked. The example accepts a direction file, not an arbitrary brand kit. |
-| Rule Lab | Try component rules in context and draft guidance. | `$remix-ds` uses `path rule-lab` to locate the lab when asked for a prototype. Each component maintains its own state and source notes. |
+| Brand Studio | Compare visual directions, pin assets and try a new format. | `remix-brand` can inspect the controls with `path brand-studio` when asked. The example accepts a direction file, not an arbitrary brand kit. |
+| Rule Lab | Try component rules in context and draft guidance. | `remix-ds` uses `path rule-lab` to locate the lab when asked for a prototype. Each component maintains its own state and source notes. |
 
 The lookup first checks personal connections in Personal mode. It can also resolve a bundled `tools/brand-studio/index.html` or `tools/rule-lab/index.html` when present. Standard ignores personal connections. A connection identifies a file. It never launches or changes a tool on its own.
 
