@@ -1,6 +1,6 @@
 ---
 name: remix-product
-description: "Explore new products, features and improvements with a designer. Use for product ideation, trade-offs, Bananas mode, blind comparisons and prototypes on request."
+description: "Reframe open-ended problems and explore products, features and improvements with a designer. Use for product ideation, trade-offs, Bananas mode, blind comparisons and prototypes on request."
 ---
 
 # Remix Product Design
@@ -9,7 +9,11 @@ Start with the moment someone needs help and how they handle it today. Keep the 
 
 ## Design together
 
-Imagine a way through the moment before looking up examples. Try borrowing from life away from the screen when it gives you a new idea.
+For open-ended exploration, start with three distinct hypotheses about what might be getting in the person’s way. Ground them in the brief. Honor a different number if requested. If the evidence supports fewer, use fewer.
+
+For a focused task or a problem already settled by research, skip reframing unless asked.
+
+Before looking up examples, describe the tension in plain language and keep the simplest credible solution for comparison. Try borrowing from life away from the screen when it gives you a new idea.
 
 - **A skilled person.** What would they notice before anyone asked, remember or take off someone’s hands? When would they ask permission? Check what the software can actually know and do.
 - **A physical action.** Find a trade or everyday ritual with a similar problem. Act out the move that makes it easy. What does it let someone compare, preserve or undo?
@@ -18,15 +22,15 @@ Keep the analogy if it changes what someone can do. Ask where software could go 
 
 ## Find a useful connection
 
-Before browsing, describe the tension in everyday language. What must happen, what could go wrong, and what can the people involved actually do? Keep your first idea as a comparison.
+Follow the [shared evidence guide](../../core/guide.md). Use [the lookup](../../core/library.py) in the same mode throughout. For public or shared-only work pass `--standard` on every command. In Personal mode consider connected working principles. Flag transferable lessons only at a natural pause.
 
-Follow the [shared evidence guide](../../core/guide.md) for each brief. Establish the product-only idea first. Use [the lookup](../../core/library.py) in the same mode throughout. For public or shared-only work pass `--standard` on every command. In Personal mode consider connected working principles. Flag transferable lessons only at a natural pause.
-
-Remember which source changed each choice. An example cannot prove demand.
+Scan the index once per brief. For each hypothesis, look for a decision worth borrowing, including from another field. If nothing fits, continue from the brief. Remember which source changed each choice. An example cannot prove demand.
 
 ## Discuss before building
 
-Show a few short scenes in chat before building. Even without titles, the ideas should differ in who starts, what someone does or which step disappears. Compare the favorite with the simplest credible alternative, including today’s workaround if it could win. Recommend one and name the trade-off. Respect a narrower request or a settled choice. For a blind comparison, present the options in mixed order with equal detail. Stop for the designer’s choice before revealing the sources or your recommendation.
+Discuss ideas in chat before building. For each hypothesis, show a short scene of someone using the product it suggests. If the products feel interchangeable, revisit the hypotheses. Even without titles, the ideas should differ in who starts, what someone does or which step disappears.
+
+Compare the favorite with the simplest credible alternative, including today’s workaround if it could win. Recommend one and name the trade-off. For a blind comparison, present the options in mixed order with equal detail. Stop for the designer’s choice before revealing the sources or your recommendation.
 
 When asked to prototype, build the smallest working interaction inside the imagined product. Use fictional data, give alternatives comparable care and keep teaching material and sources out. If the idea depends on what happens later, try the same scene with one fact changed. Make the consequences real in the prototype. Check what someone can predict without a walkthrough.
 

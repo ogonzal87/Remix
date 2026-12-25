@@ -6,7 +6,9 @@
 
 I kept saving interviews, articles and examples from designers I admired. I rarely went back to them when I had a design decision to make. The AI agents I worked with had no way to use them either.
 
-I built [Remix Product Design](skills/remix-product/SKILL.md) to bring those ideas into the conversation while I work. Give `$remix-product` a problem. It looks for people who faced a similar constraint, sometimes in a completely different field. You can compare ideas before spending time on a prototype. When you’re curious, ask what inspired a proposal, why it might work here and where the analogy breaks.
+I built [Remix Product Design](skills/remix-product/SKILL.md) to bring those ideas into the conversation while I work. It draws on decisions from people who faced similar constraints, sometimes in a different field. Ask what inspired an idea and where the analogy breaks.
+
+Give `$remix-product` an open-ended problem. By default, it explores **three possible explanations** and shows what using each proposed product would feel like. If research has settled the problem or you’ve chosen a direction, Remix skips reframing unless you ask.
 
 **What would count as progress?** Given the same brief and the same AI agent, do designers reach stronger ideas faster with Remix? Can they apply what they learned to a different problem without help? Both questions are still open.
 
@@ -35,9 +37,15 @@ python3 -B core/library.py status
 
 On a new installation expect `standard | 57 shared | 0 private | 57 total`. Open a fresh Codex conversation with the installed skills. If your current session still shows the old list, restart the client.
 
-> $remix-product The owner of a pottery studio likes the picture in an ad but something feels off. They hired us to handle marketing. How could we fix it without making them write a prompt? Show three different experiences before building anything.
+> $remix-product After six apartment tours, a couple’s photos blur together. They remember the prettiest kitchen but disagree about which place would work best for their daily routines. How could we help?
 
-Try asking “Where did the second idea come from?” or “What changes if the owner has thirty seconds on a phone?”
+Here are three directions that brief could take.
+
+- **What did we forget?** A voice journal plays back the couple’s first impressions alongside their photos.
+- **What can’t a tour tell us?** A neighborhood trial lets them plan a weeknight commute, meet at the front door and shop for dinner.
+- **What do we both want?** A guided conversation asks each partner to defend the other’s favorite. They discover they both want to be home in time to cook together and change their search.
+
+Try asking “Where did the second idea come from?” or narrow the task with “We chose the commute idea. Design the first five minutes.”
 
 ## Which skill should I use?
 
