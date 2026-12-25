@@ -1,6 +1,8 @@
 # Remix
 
-**Remix is an experiment in augmenting human creativity and design judgment with AI.**
+**Remix is a creative partner for product designers.**
+
+It connects ideas from a [curated library of real design decisions](library/README.md) to the problems you're solving. Explore different approaches, challenge assumptions, and discover possibilities you might otherwise overlook.
 
 > My Second Brain is getting smarter. Am I?
 
@@ -130,7 +132,7 @@ Run `python3 -B -m unittest discover -s tests -v` from this folder to exercise a
 
 ## What earns the Remix name?
 
-**Remix turns existing knowledge into new possibilities and helps people develop the judgment to choose between them.** A person can question a decision, try a meaningful alternative and carry a better choice into the next project.
+**A Remix tool should help you decide which parts of someone else’s solution fit your own problem.** You can question the original choice, try an alternative and compare the results. My hope is that this practice helps designers sharpen their judgment over time.
 
 [Explore six fields](library/README.md#ideas-from-six-fields) · [Who decides what’s good?](experiments/README.md#who-decides-whats-good) · [Design systems example](experiments/README.md#remix-design-systems)
 
