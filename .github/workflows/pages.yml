@@ -1,0 +1,55 @@
+name: Publish Remix demos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/pages.yml"
+      - "site/**"
+      - "experiments/pottery-studio/**"
+      - "tools/brand-studio/**"
+      - "tools/rule-lab/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the public release
+        run: python3 -B -m unittest discover -s tests
+      - name: Assemble the gallery and the three public demos
+        shell: bash
+        run: |
+          mkdir -p _site/{pottery-studio,brand-studio/fonts,rule-lab}
+          cp site/{index.html,brand.jpg,class.jpg,dials.jpg,queue.jpg,quiet.jpg} _site/
+          cp experiments/pottery-studio/index.html _site/pottery-studio/
+          cp tools/brand-studio/{index.html,art.js,brand.js,studio.css,studio.js} _site/brand-studio/
+          cp tools/brand-studio/fonts/*.{woff2,txt} _site/brand-studio/fonts/
+          cp tools/rule-lab/index.html _site/rule-lab/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,6 +1,6 @@
 # Optional companion tools
 
-The skills work with a brief alone. Open [Brand Studio](brand-studio/index.html) or [Rule Lab](rule-lab/index.html) locally in a browser. Both use Postpetal, a fictional campaign planner. The sample directions, review queue and component rules are simulations.
+The skills work with a brief alone. Open [Brand Studio](https://ogonzal87.github.io/Remix/brand-studio/) or [Rule Lab](https://ogonzal87.github.io/Remix/rule-lab/) in a browser. For offline use, open the local [Brand Studio](brand-studio/index.html) or [Rule Lab](rule-lab/index.html) file. Both use Postpetal, a fictional campaign planner. The sample directions, review queue and component rules are simulations.
 
 Brand Studio stores directions in this browser. Export a PNG for the artwork or a JSON file to reopen a direction. An export may include photos you supplied. Check it before sharing. Rule Lab keeps choices and draft guidance in this browser when storage is available. Its reference links open external sources only when you follow them.
 

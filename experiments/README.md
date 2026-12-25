@@ -4,7 +4,7 @@ These examples document the design process. The four skills run independently of
 
 ## Pottery studio
 
-A studio owner wants to correct a post without writing a brief. In the [pottery demo](pottery-studio/index.html), the owner can approve the marketer’s recommendation, or open **Mixing Desk**. Pin the mug, try a quieter direction and decide whether to carry it into the next campaign. The demo uses prepared examples and local state.
+A studio owner wants to correct a post without writing a brief. In the [pottery demo](https://ogonzal87.github.io/Remix/pottery-studio/), the owner can approve the marketer’s recommendation, or open **Mixing Desk**. Pin the mug, try a quieter direction and decide whether to carry it into the next campaign. The demo uses prepared examples and local state.
 
 **Why a slider and a pin?** [Josh Puckett](../library/decisions/control.md#give-people-control-over-the-effect-they-care-about) connected three controls so someone could explore a range in one gesture. In [Ableton Live](https://www.ableton.com/en/live-manual/12/the-mixer/), a track can stay outside a crossfade. The design bet is that people can recognize a better direction and protect the part they already like.
 
@@ -26,7 +26,7 @@ During a session, Remix can flag a recurring choice at a natural pause. “Keep 
 
 ## Remix Design Systems
 
-The [Remix Design Systems skill](../skills/remix-ds/SKILL.md) reads a component’s guidance, implementation and uses. Ask the agent to find a decision worth testing and build a small experiment. [Rule Lab](../tools/rule-lab/index.html) is an optional companion prototype where the designer can compare versions, see what inspired each test and draft guidance. The team decides what to adopt.
+The [Remix Design Systems skill](../skills/remix-ds/SKILL.md) reads a component’s guidance, implementation and uses. Ask the agent to find a decision worth testing and build a small experiment. [Rule Lab](https://ogonzal87.github.io/Remix/rule-lab/) is an optional companion prototype where the designer can compare versions, see what inspired each test and draft guidance. The team decides what to adopt.
 
 > $remix-ds Find a component we haven’t discussed. Challenge one assumption in a working prototype. Show what the code suggested first and what the library changed.
 

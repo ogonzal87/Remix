@@ -12,13 +12,13 @@ I built [Remix Product Design](skills/remix-product/SKILL.md) to bring those ide
 
 ## Try Remix before installing
 
-Open any of these HTML files in your browser from a local copy of the repository. **Postpetal** is a fictional campaign planner. Its assistant, Rue, helps **Odd Cup Studio** fill pottery classes. These are interactive simulations with prepared content. They work offline and never publish a campaign.
+[Open the demo gallery](https://ogonzal87.github.io/Remix/) or choose a demo below. All three run in your browser without an account. They use fictional campaigns for **Postpetal** and **Odd Cup Studio**. You can try approvals without publishing anything. For offline use, open the HTML files from a local copy of the repository.
 
-| Demo | What to try |
-| --- | --- |
-| [Pottery studio](experiments/pottery-studio/index.html) | Open **Mixing Desk**, pin the photo and move the slider. See what carries into a second campaign. |
-| [Brand Studio](tools/brand-studio/index.html) | Adjust a dial and see the same direction across six formats. Try it on a seventh. |
-| [Rule Lab](tools/rule-lab/index.html) | Choose **Button**, then **Review queue**. Compare the number of highlighted actions on screen with the file check. |
+| Live demo | What to try | Local file |
+| --- | --- | --- |
+| [Pottery Studio](https://ogonzal87.github.io/Remix/pottery-studio/) | Open **Mixing Desk**, pin the photo and move the slider. See what carries into a second campaign. | [HTML](experiments/pottery-studio/index.html) |
+| [Brand Studio](https://ogonzal87.github.io/Remix/brand-studio/) | Adjust a dial and see the same direction across six formats. Try it on a seventh. | [HTML](tools/brand-studio/index.html) |
+| [Rule Lab](https://ogonzal87.github.io/Remix/rule-lab/#button) | Open **Review queue**. Compare the number of highlighted actions on screen with the file check. | [HTML](tools/rule-lab/index.html) |
 
 For a private project, work in a separate folder. Keep client examples and exports out of the Remix checkout. The [design notes](experiments/README.md) explain which decisions inspired these examples and what remains untested.
 

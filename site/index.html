@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try three interactive design experiments from Remix. Shape a campaign, explore a brand, and test a design system rule.">
+  <title>Remix — Design experiments</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f45523' stroke-width='10' stroke-dasharray='3.55 2.21'/%3E%3C/svg%3E">
+  <style>
+    @font-face {
+      font-family: DM;
+      src: url("brand-studio/fonts/dm-sans-latin-standard-normal.woff2") format("woff2");
+      font-weight: 100 1000;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; width: min(90%, 1240px); background: #faf9f6; color: #1d1c19;
+      font: 16px/1.45 DM, system-ui, sans-serif; letter-spacing: -.02em; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #bd3809; outline-offset: 6px; border-radius: 6px; }
+    header, footer, .title, .wordmark, nav, nav a { display: flex; align-items: center; }
+    header, footer, .title { justify-content: space-between; }
+    header { padding: 26px 0; border-bottom: 1px solid #deddd7; }
+    .wordmark { font-size: 26px; font-weight: 780; letter-spacing: -.045em; gap: 9px; }
+    .wordmark svg { color: #f4521f; width: 33px; height: 33px; }
+    nav { gap: 26px; font-weight: 580; font-size: 15px; }
+    nav a { gap: 6px; }
+    nav a:last-child { padding: 9px 16px; background: #22221f; color: #fff; border-radius: 999px; }
+    nav a:first-child:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    nav a:last-child:hover { background: #46443e; }
+    h1, h2, p { margin: 0; }
+    h1 { margin: clamp(45px, 8vh, 104px) 0 12px; font-size: clamp(44px, 5.75vw, 82px);
+      line-height: 1; letter-spacing: -.041em; font-weight: 625; text-wrap: balance; }
+    .intro { color: #5b5a55; font-size: clamp(17px, 1.6vw, 21px); letter-spacing: -.017em; }
+    .demos { margin: clamp(28px, 5vh, 58px) 0 clamp(40px, 7vh, 88px); display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2vw, 30px); }
+    .preview { isolation: isolate; position: relative; overflow: hidden; aspect-ratio: 1.24;
+      border-radius: 19px; box-shadow: inset 0 0 0 1px #3229180c; }
+    img { position: absolute; display: block; box-shadow: 0 1px 4px #2818111c, 0 10px 26px -6px #27191438;
+      transition: transform .38s cubic-bezier(.2,.8,.25,1); }
+    .pottery { background: #f1dcc5; }
+    .pottery img { width: 48%; border-radius: 2.5%; }
+    .quiet { top: 10%; left: 13%; transform: rotate(-10deg); }
+    .class { top: 14%; right: 13%; transform: rotate(9deg); }
+    .studio { background: #d9ddeb radial-gradient(#36417222 .8px, transparent 1px) 0 0 / 12px 12px; }
+    .hero { width: 82%; left: 9%; top: 11%; border-radius: 3%; }
+    .dials { width: 48%; right: 14%; bottom: 7.5%; border: .45em solid white; border-radius: 12px; }
+    .lab { background: #dce6d9; }
+    .queue { width: 78%; left: 11%; top: 7%; border-radius: 4.2%; }
+    .title { margin: 19px 0 6px; gap: 8px; }
+    h2 { font-size: clamp(23px, 2.15vw, 31px); line-height: 1.2; font-weight: 650; letter-spacing: -.036em; }
+    .arrow { width: 23px; height: 23px; transition: transform .25s; }
+    .demos p { color: #56554f; line-height: 1.48; max-width: 42ch; }
+    footer { border-top: 1px solid #deddd7; padding: 22px 0 32px; color: #67655d; gap: 12px; font-size: 14px; }
+    footer a { flex-shrink: 0; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .demos a:hover .quiet { transform: translateX(-6%) rotate(-15deg); }
+      .demos a:hover .class { transform: translateX(5%) rotate(11deg); }
+      .demos a:hover .hero, .demos a:hover .queue { transform: translateY(-2%) scale(1.02); }
+      .demos a:hover .dials { transform: translateY(5%) rotate(-4deg); }
+      .demos a:hover .arrow { transform: translate(2px,-2px); }
+    }
+    @media (max-width: 780px) {
+      body { max-width: 510px; }
+      header { padding: 18px 0; }
+      .wordmark { font-size: 22px; gap: 6px; }
+      .wordmark svg { width: 27px; height: 27px; }
+      nav { gap: 15px; font-size: 14px; }
+      nav a:last-child { padding: 9px 12px; }
+      h1 { font-size: clamp(30px, 9.1vw, 51px); margin: 40px 0 10px; }
+      .demos { grid-template-columns: 1fr; gap: 36px; }
+      .title { margin-top: 15px; }
+      h2 { font-size: 26px; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 355px) { nav { font-size: 13px; gap: 10px; } nav svg { position: absolute; width: 0; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wordmark">
+      <svg aria-hidden="true" viewBox="0 0 32 32">
+        <defs><path id="ray" fill="currentColor" d="M14 0h4v13h-4zM14 19h4v13h-4z"/></defs>
+        <use href="#ray"/><use href="#ray" transform="rotate(30 16 16)"/><use href="#ray" transform="rotate(60 16 16)"/>
+        <use href="#ray" transform="rotate(90 16 16)"/><use href="#ray" transform="rotate(120 16 16)"/><use href="#ray" transform="rotate(150 16 16)"/>
+      </svg>
+      Remix
+    </div>
+    <nav aria-label="Project">
+      <a href="https://github.com/ogonzal87/Remix/blob/main/experiments/README.md">Design notes</a>
+      <a href="https://github.com/ogonzal87/Remix">GitHub
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path id="arrow" d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <h1>Design experiments</h1>
+    <p class="intro">Three ideas from the Remix design library, ready to try in your browser.</p>
+    <div class="demos">
+      <a href="./pottery-studio/">
+        <div class="preview pottery">
+          <img class="quiet" src="quiet.jpg" alt=""><img class="class" src="class.jpg" alt="">
+        </div>
+        <div class="title"><h2>Pottery Studio</h2><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></div>
+        <p>Open the Mixing Desk, pin the photo and move the slider. See what carries into the next campaign.</p>
+      </a>
+      <a href="./brand-studio/">
+        <div class="preview studio">
+          <img class="hero" src="brand.jpg" alt=""><img class="dials" src="dials.jpg" alt="">
+        </div>
+        <div class="title"><h2>Brand Studio</h2><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></div>
+        <p>Turn a dial to change six designs at once. Pin a favorite and try a new direction on the others.</p>
+      </a>
+      <a href="./rule-lab/#button">
+        <div class="preview lab">
+          <img class="queue" src="queue.jpg" alt="">
+        </div>
+        <div class="title"><h2>Rule Lab</h2><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></div>
+        <p>Choose Review queue. Should all six buttons stand out? Try the alternatives and draft your own rule.</p>
+      </a>
+    </div>
+  </main>
+  <footer>
+    <span>These demos use fictional campaigns. Your changes stay in this browser.</span>
+    <a href="https://github.com/ogonzal87/Remix/blob/main/NOTICE.md">Credits and licenses ↗</a>
+  </footer>
+</body>
+</html>
