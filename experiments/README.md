@@ -28,7 +28,7 @@ During a session, Remix can flag a recurring choice at a natural pause. “Keep 
 
 The [Remix Design Systems skill](../skills/remix-ds/SKILL.md) reads a component’s guidance, implementation and uses. Ask the agent to find a decision worth testing and build a small experiment. [Rule Lab](https://ogonzal87.github.io/Remix/rule-lab/) is an optional companion prototype where the designer can compare versions, see what inspired each test and draft guidance. The team decides what to adopt.
 
-> $remix-ds Find a component we haven’t discussed. Challenge one assumption in a working prototype. Show what the code suggested first and what the library changed.
+> Use remix-ds. Find a component we haven’t discussed. Challenge one assumption in a working prototype. Show what the code suggested first and what the library changed.
 
 **Can I stop just one post?** In the Switch simulation, the owner wants to change one scheduled post. [Vitaly Friedman’s recipe discussion](../library/decisions/revision.md#change-the-part-that-is-wrong) suggested changing just one item. Compare a Stop action in a task menu with a visible shortcut. [Alex Cornell’s work on Muse](../library/decisions/control.md#put-recent-activity-next-to-current-status) inspired a second test. Return after a post has gone live and check whether you can tell what switching off can still prevent.
 
@@ -55,7 +55,7 @@ These three sketches show how ideas from a separate design workflow called the D
 
 Try dictating this to the chat tool you already use. Remix receives the text. It needs a selection or shared image to know where you are pointing.
 
-> $remix-product bananas I need to help a shop owner react to a draft. What if we threw out the editor? Wait, keep the ad in view. Give me three strange ways they could respond.
+> Use remix-product in Bananas mode. I need to help a shop owner react to a draft. What if we threw out the editor? Wait, keep the ad in view. Give me three strange ways they could respond.
 
 One experiment to try is **acting out the interface**. Say “I slide left, the photo changes. Wait, I liked the mug. Back one. Just change the words.” Remix can turn that hesitation into an idea for a control. It could offer to keep the photo the moment you reverse direction. Test whether the offer helps or just interrupts someone comparing options. This is a proposed variation on the existing pin.
 
@@ -105,6 +105,6 @@ This diagram shows one personal workflow. Start with the brief and shared librar
 
 ## What changed
 
-In an early experiment about family stories, both approaches converged on the same details. The designer found them too similar. An early workspace prototype also asked the designer to learn a new interface. We moved exploration back into conversation and widened the search before choosing what to build. The pottery demo is one promising result. We have yet to measure whether Remix improves the work or saves time.
+In an early experiment about family stories, both approaches converged on the same details. The designer found them too similar. An early workspace prototype also asked the designer to learn a new interface. We moved exploration back into conversation and widened the search before choosing what to build. The pottery demo is one promising result.
 
 [Back to Remix](../README.md)

@@ -15,7 +15,7 @@ Describe the person, their task and the expectation the rule protects. Identify 
 
 ## Make the library earn its place
 
-Follow the [shared evidence guide](../../core/guide.md) for each brief. Establish the product-only idea first. Use [the lookup](../../core/library.py) in the same mode throughout. For public or shared-only work pass `--standard` on every command. In Personal mode consider connected working principles. Flag transferable lessons only at a natural pause.
+Follow the [shared evidence guide](../../core/guide.md) for each brief. Establish the product-only idea first. Use [the lookup](../../core/library.py) in the same mode throughout. If this skill folder is a symlink, find its real path first and resolve the relative links from there. For public or shared-only work pass `--standard` on every command. In Personal mode consider connected working principles. Flag transferable lessons only at a natural pause.
 
 For each useful precedent, identify what changed in the experiment because of it. Borrow a question, interaction, comparison or failure condition. Drop decorative parallels. If nothing fits, continue from product evidence and say so. Keep original source, note author's interpretation and new hypothesis separate. Cite the note and locator, and label anything unverified.
 

@@ -22,7 +22,7 @@ Keep the analogy if it changes what someone can do. Ask where software could go 
 
 ## Find a useful connection
 
-Follow the [shared evidence guide](../../core/guide.md). Use [the lookup](../../core/library.py) in the same mode throughout. For public or shared-only work pass `--standard` on every command. In Personal mode consider connected working principles. Flag transferable lessons only at a natural pause.
+Follow the [shared evidence guide](../../core/guide.md). Use [the lookup](../../core/library.py) in the same mode throughout. If this skill folder is a symlink, find its real path first and resolve the relative links from there. For public or shared-only work pass `--standard` on every command. In Personal mode consider connected working principles. Flag transferable lessons only at a natural pause.
 
 Scan the index once per brief. For each hypothesis, look for a decision worth borrowing, including from another field. If nothing fits, continue from the brief. Remember which source changed each choice. An example cannot prove demand.
 
@@ -48,4 +48,4 @@ Remember what changed a choice. On request, distinguish the designer’s guidanc
 
 ## Add a precedent on request
 
-Use `$remix-distill` for a selected source the designer asks to add. A saved clip alone never changes a preference.
+Use the `remix-distill` skill for a selected source the designer asks to add. A saved clip alone never changes a preference.

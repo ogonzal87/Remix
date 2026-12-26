@@ -1,6 +1,6 @@
 # Remix
 
-**Remix is a creative partner for product designers.**
+**Remix is an experiment: a creative partner for product designers.**
 
 It connects ideas from a [curated library of real design decisions](library/README.md) to the problems you're solving. Explore different approaches, challenge assumptions, and discover possibilities you might otherwise overlook.
 
@@ -10,9 +10,7 @@ I kept saving interviews, articles and examples from designers I admired. I rare
 
 I built [Remix Product Design](skills/remix-product/SKILL.md) to bring those ideas into the conversation while I work. It draws on decisions from people who faced similar constraints, sometimes in a different field. Ask what inspired an idea and where the analogy breaks.
 
-Give `$remix-product` an open-ended problem. By default, it explores **three possible explanations** and shows what using each proposed product would feel like. If research has settled the problem or you’ve chosen a direction, Remix skips reframing unless you ask.
-
-**What would count as progress?** Given the same brief and the same AI agent, do designers reach stronger ideas faster with Remix? Can they apply what they learned to a different problem without help? Both questions are still open.
+Give `remix-product` an open-ended problem. By default, it explores **three possible explanations** and shows what using each proposed product would feel like. If research has settled the problem or you’ve chosen a direction, Remix skips reframing unless you ask.
 
 ## Try Remix before installing
 
@@ -24,9 +22,24 @@ Give `$remix-product` an open-ended problem. By default, it explores **three pos
 | [Brand Studio](https://ogonzal87.github.io/Remix/brand-studio/) | Adjust a dial and see the same direction across six formats. Try it on a seventh. | [HTML](tools/brand-studio/index.html) |
 | [Rule Lab](https://ogonzal87.github.io/Remix/rule-lab/#button) | Open **Review queue**. Compare the number of highlighted actions on screen with the file check. | [HTML](tools/rule-lab/index.html) |
 
-For a private project, work in a separate folder. Keep client examples and exports out of the Remix checkout. The [design notes](experiments/README.md) explain which decisions inspired these examples and what remains untested.
+For a private project, work in a separate folder. Keep client examples and exports out of the Remix checkout. The [design notes](experiments/README.md) explain which decisions inspired these examples.
 
-## Install in Codex
+## Use it with your AI
+
+Remix isn’t tied to one provider. Pick the row that matches how you work.
+
+| You use | Set up | Start with |
+| --- | --- | --- |
+| Codex | Run the installer below. | `$remix-product` |
+| Claude Code | Run the installer below. | `/remix-product` |
+| Grok Build | Run the installer below. | `/remix-product` |
+| Gemini CLI | Run the installer below. | “Use remix-product” |
+| Another agent that reads `SKILL.md` folders | Run the installer with `--skills-dir "/path/to/its/skills"`. | Name the skill |
+| ChatGPT, Claude, Grok, Gemini or another chat app | Attach [chat/remix.md](chat/remix.md) to a conversation or project. No installation. | “Use remix-product” |
+
+The chat file holds all four skills and the shared library. It has no private library or lookup script, and Distill shows its result without saving it. The examples below name the skill in plain words, which works everywhere.
+
+## Install for coding agents
 
 Start with the complete Remix folder. Keep it where you want the installation to live. The installer links all four skills to this copy so you can update them together. Installing individual skill folders would leave out the shared lookup. Use Python 3.9 or newer on a system that supports directory symlinks. The installation has been tested on macOS. No package download, private vault, dedicated API key or server is required by the toolkit. You still need an AI agent to use the skills in conversation.
 
@@ -37,9 +50,9 @@ python3 -B install.py
 python3 -B core/library.py status
 ```
 
-On a new installation expect `standard | 57 shared | 0 private | 57 total`. Open a fresh Codex conversation with the installed skills. If your current session still shows the old list, restart the client.
+On a new installation expect `standard | 57 shared | 0 private | 57 total`. Open a fresh conversation in your agent. If your current session still shows the old list, restart the client.
 
-> $remix-product After six apartment tours, a couple’s photos blur together. They remember the prettiest kitchen but disagree about which place would work best for their daily routines. How could we help?
+> Use remix-product. After six apartment tours, a couple’s photos blur together. They remember the prettiest kitchen but disagree about which place would work best for their daily routines. How could we help?
 
 Here are three directions that brief could take.
 
@@ -53,12 +66,12 @@ Try asking “Where did the second idea come from?” or narrow the task with �
 
 | Skill | When to use it | A question you can ask |
 | --- | --- | --- |
-| [Product Design](skills/remix-product/SKILL.md) · `$remix-product` | Explore a user problem, compare workflows and choose what to prototype. | How could a founder ask for a revision without writing a design brief? |
-| [Brand](skills/remix-brand/SKILL.md) · `$remix-brand` | Turn a message into distinct visual ideas and test whether the direction holds across formats. | How could the offer stand out on a poster and still feel like us in a newsletter? |
-| [Design Systems](skills/remix-ds/SKILL.md) · `$remix-ds` | Inspect a component in use and test where its rule holds or needs an exception. | Should every draft in the queue have a prominent Approve button? |
-| [Distill](skills/remix-distill/SKILL.md) · `$remix-distill` | Add transferable decisions from a source you select to the [knowledge library](library/README.md). | What did this designer try, why did they change it and where would it fail? |
+| [Product Design](skills/remix-product/SKILL.md) · `remix-product` | Explore a user problem, compare workflows and choose what to prototype. | How could a founder ask for a revision without writing a design brief? |
+| [Brand](skills/remix-brand/SKILL.md) · `remix-brand` | Turn a message into distinct visual ideas and test whether the direction holds across formats. | How could the offer stand out on a poster and still feel like us in a newsletter? |
+| [Design Systems](skills/remix-ds/SKILL.md) · `remix-ds` | Inspect a component in use and test where its rule holds or needs an exception. | Should every draft in the queue have a prominent Approve button? |
+| [Distill](skills/remix-distill/SKILL.md) · `remix-distill` | Add transferable decisions from a source you select to the [knowledge library](library/README.md). | What did this designer try, why did they change it and where would it fail? |
 
-The [optional tools](tools/README.md) let you try a visual direction or a component rule. The skills work without them. [Design experiments](experiments/README.md) explain how an interview influenced a decision and what remains unproven.
+The [optional tools](tools/README.md) let you try a visual direction or a component rule. The skills work without them. [Design experiments](experiments/README.md) explain how an interview influenced a decision.
 
 ## Make it yours
 
@@ -72,7 +85,7 @@ To build your own collection, run this once from the Remix folder.
 python3 -B install.py --personal
 ```
 
-> $remix-distill Read the attached interview. Save useful decisions in my private library. Tell me which ones could change my next design and where they might fail.
+> Use remix-distill. Read the attached interview. Save useful decisions in my private library. Tell me which ones could change my next design and where they might fail.
 
 Provide a source file with its original URL and labeled timestamps or Markdown headings. Distill checks the [digest](library/schema/decision.md) against that file before saving. A new decision appears on the next Personal lookup. If you supply only an image or a link without verifiable passages, you can still discuss it. Saving a clip never means you endorse it.
 
@@ -114,11 +127,12 @@ Pass `--standard` or `--personal` after a command for one lookup. Run `python3 -
 | [library/](library/README.md) | Shared decisions, source links, disciplines and the digest format. |
 | [core/](core/guide.md) | One lookup and one set of rules for applying evidence across skills. |
 | [skills/](skills/) | Product Design, Brand, Design Systems and Distill. |
+| [chat/](chat/remix.md) | One generated file for chat apps. |
 | [tools/](tools/README.md) | Brand Studio and Rule Lab, plus instructions for connecting your own copies. |
 | [experiments/](experiments/README.md) | Examples of how we test the idea. |
 | `~/.remix/` | Your own `library/` and `settings.json`. This workspace lives outside the checkout. |
 
-The default skill destination is `~/.codex/skills/`. You can set `CODEX_HOME` and `REMIX_HOME` to absolute paths before installing. Keep those environment variables consistent when you run Remix. A different person can use the same checkout with their own home directory.
+The installer links the skills into `~/.agents/skills/`, which Codex, Grok Build and Gemini CLI read, and `~/.claude/skills/` for Claude Code. You can set `CLAUDE_CONFIG_DIR` and `REMIX_HOME` to absolute paths before installing. Keep those environment variables consistent when you run Remix. A different person can use the same checkout with their own home directory.
 
 Lookup runs locally. In Personal mode the agent can see private summaries and the passages it requests. Use Standard for public demos. Keep private drafts, source files and personal settings outside the checkout. Back up your private workspace and original notes separately.
 
@@ -126,7 +140,9 @@ Lookup runs locally. In Personal mode the agent can see private summaries and th
 
 If you used a previous development version, keep the original digests until you have verified the new library. The installer never imports a previous collection automatically. For an existing collection of Remix digests, copy the Markdown files and any `disciplines.json` into an empty private `library/` with a backup first. Then check `status` and compare IDs.
 
-Update the complete checkout in place and rerun `python3 -B install.py`. Existing links and personal settings are preserved. If a different skill already occupies a destination, the installer stops before creating any links. Inspect the conflict and move only the old link aside if switching checkouts. Use `--disconnect judgment` or `--disconnect inbox` to forget a path without changing the original.
+Update the complete checkout in place and rerun `python3 -B install.py`. Existing links and personal settings are preserved. Links an earlier version made in `~/.codex/skills/` move to the shared folder. If a different skill already occupies a destination, the installer stops before creating any links. Inspect the conflict and move only the old link aside if switching checkouts. Use `--disconnect judgment` or `--disconnect inbox` to forget a path without changing the original.
+
+After changing a skill, the guide or the shared library, run `python3 -B core/chat.py` to rebuild the chat file.
 
 Run `python3 -B -m unittest discover -s tests -v` from this folder to exercise a fresh installation, isolated libraries and updates using fictional data.
 
